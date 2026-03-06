@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXAWEB | Web Development Agency</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text: #334155;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-icons {
+            font-size: 3rem;
+            margin-top: 2rem;
+            letter-spacing: 1rem;
+        }
+
+        .hero-contact-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .portfolio-img {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .portfolio-item:nth-child(2) .portfolio-img {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .portfolio-item:nth-child(3) .portfolio-img {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-desc {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--light);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e293b 0%, var(--dark) 100%);
+            color: white;
+        }
+
+        .testimonials .section-header h2 {
+            color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .client-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .client-details p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .paypal-info {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .paypal-info h4 {
+            color: #c62828;
+            margin-bottom: 0.5rem;
+        }
+
+        .paypal-email {
+            font-family: monospace;
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            word-break: break-all;
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--dark);
+        }
+
+        .contact-sidebar {
+            margin-top: 2rem;
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .contact-sidebar h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .contact-text h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-text a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .pricing {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .card.popular {
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .currency {
+            font-size: 1.5rem;
+            vertical-align: super;
+            margin-right: 4px;
+        }
+
+        .period {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .check {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .feature-icon {
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-icons {
+                letter-spacing: 0.5rem;
+            }
+
+            .hero-contact-btns {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <span>⚡</span> NEXAWEB
+                </a>
+                <div class="nav-links">
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#pricing">Packages</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a href="https://wa.me/254719477081" target="_blank" class="btn btn-whatsapp mobile-hide">
+                    📱 WhatsApp Us
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>NEXT GEN Websites<br>For Your Business</h1>
+            <p>We build high-performance websites that drive growth for your business. Professional web development by NEXAWEB.</p>
+            <div style="margin-top: 2rem;">
+                <a href="#pricing" class="btn btn-primary">View Packages</a>
+                <a href="#contact" class="btn btn-outline" style="color:white; border-color:white; margin-left: 10px;">Get Quote</a>
+            </div>
+            <div class="hero-contact-btns">
+                <a href="https://wa.me/254719477081" target="_blank" class="btn btn-whatsapp">
+                    📱 Chat on WhatsApp (+254 719 477 081)
+                </a>
+                <a href="mailto:stephenmwangolo@gmail.com" class="btn btn-outline" style="color:white; border-color:white;">
+                    ✉️ Email Us
+                </a>
+            </div>
+            <div class="hero-icons">
+                💻 🚀 ✨ 🔧 📱
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Work</h2>
+                <p>Check out some of our recent projects we've delivered to satisfied clients at NEXAWEB.</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img">🛒</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">E-Commerce Fashion Store</h3>
+                        <p class="portfolio-desc">Complete online store with payment gateway integration and inventory management system.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Stripe</span>
+                            <span class="tag">Responsive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">🏥</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Medical Clinic Portal</h3>
+                        <p class="portfolio-desc">Patient booking system with appointment scheduling and telemedicine features.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Vue.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">🍔</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Restaurant Chain Website</h3>
+                        <p class="portfolio-desc">Multi-location restaurant site with menu management and online ordering capability.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">SEO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">💼</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Corporate Financial Services</h3>
+                        <p class="portfolio-desc">Professional corporate website with client portal and document management.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Angular</span>
+                            <span class="tag">Secure</span>
+                            <span class="tag">CRM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">🎓</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Online Learning Platform</h3>
+                        <p class="portfolio-desc">Education platform with video courses, quizzes, and student progress tracking.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">MERN Stack</span>
+                            <span class="tag">AWS</span>
+                            <span class="tag">Streaming</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">🏠</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Real Estate Listing Site</h3>
+                        <p class="portfolio-desc">Property search engine with map integration and virtual tour capabilities.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Next.js</span>
+                            <span class="tag">Maps API</span>
+                            <span class="tag">Filtering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Testimonials</h2>
+                <p>Don't just take our word for it. Here's what our clients say about working with NEXAWEB.</p>
+            </div>
+            
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"NEXAWEB transformed our business online presence completely. Their attention to detail and professionalism exceeded our expectations. Our sales increased by 40% within 2 months!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">👩‍💼</div>
+                        <div class="client-details">
+                            <h4>Sarah Johnson</h4>
+                            <p>CEO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Working with NEXAWEB was seamless from start to finish. They understood our vision perfectly and delivered on time. The website performs beautifully across all devices."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">👨‍💻</div>
+                        <div class="client-details">
+                            <h4>Michael Chen</h4>
+                            <p>Founder, HealthFirst Medical</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The best investment we made this year! Professional service, timely delivery, and excellent after-sales support. Highly recommend NEXAWEB for any business looking to grow online."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">👩</div>
+                        <div class="client-details">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Owner, Bella Boutique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Packages</h2>
+                <p>Simple pricing. No hidden fees. Built for success by NEXAWEB.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Starter Package -->
+                <div class="card">
+                    <div class="price-header">
+                        <div class="plan-name">Starter</div>
+                        <div class="price"><span class="currency">\$</span>499</div>
+                        <div class="period">One-time payment</div>
+                    </div>
+                    <ul class="features">
+                        <li><span class="feature-icon">🏠</span> One Page Landing Site</li>
+                        <li><span class="feature-icon">📱</span> Mobile Responsive Design</li>
+                        <li><span class="feature-icon">✉️</span> Basic Contact Form</li>
+                        <li><span class="feature-icon">🎨</span> 2 Color Scheme Options</li>
+                        <li><span class="feature-icon">🔗</span> Social Media Integration</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" onclick="selectPackage('Starter')">Select Starter</a>
+                </div>
+
+                <!-- Professional Package -->
+                <div class="card popular">
+                    <div class="badge">Most Popular</div>
+                    <div class="price-header">
+                        <div class="plan-name">Professional</div>
+                        <div class="price"><span class="currency">\$</span>999</div>
+                        <div class="period">One-time payment</div>
+                    </div>
+                    <ul class="features">
+                        <li><span class="feature-icon">🌐</span> Up to 5 Pages</li>
+                        <li><span class="feature-icon">⚡</span> Fast Load Speed Optimization</li>
+                        <li><span class="feature-icon">🔍</span> Basic SEO Setup</li>
+                        <li><span class="feature-icon">📊</span> Analytics Integration</li>
+                        <li><span class="feature-icon">🖼️</span> Custom Image Sourcing</li>
+                        <li><span class="feature-icon">☁️</span> Free Hosting for 1 Year</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" onclick="selectPackage('Professional')">Select Professional</a>
+                </div>
+
+                <!-- Enterprise Package -->
+                <div class="card">
+                    <div class="price-header">
+                        <div class="plan-name">Enterprise</div>
+                        <div class="price"><span class="currency">\$</span>2499</div>
+                        <div class="period">One-time payment</div>
+                    </div>
+                    <ul class="features">
+                        <li><span class="feature-icon">💼</span> Unlimited Pages</li>
+                        <li><span class="feature-icon">🛒</span> E-Commerce Functionality</li>
+                        <li><span class="feature-icon">🔐</span> SSL Security Certificate</li>
+                        <li><span class="feature-icon">📝</span> CMS Training & Support</li>
+                        <li><span class="feature-icon">🛠️</span> Advanced Custom Coding</li>
+                        <li><span class="feature-icon">📞</span> Priority 24/7 Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" onclick="selectPackage('Enterprise')">Select Enterprise</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready to start your project? Contact us through any channel below.</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                <div class="form-container">
+                    <div class="paypal-info">
+                        <h4>💳 International Payments via PayPal</h4>
+                        <p>For international clients outside our country, we accept secure payments through PayPal.</p>
+                        <div class="paypal-email">stephenmwangolo@gmail.com</div>
+                    </div>
+
+                    <form id="projectForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="package">Interested Package</label>
+                            <select id="package" class="form-control">
+                                <option value="Not Selected">Please Select...</option>
+                                <option value="Starter">Starter (\$499)</option>
+                                <option value="Professional">Professional (\$999)</option>
+                                <option value="Enterprise">Enterprise (\$2499)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Your Location</label>
+                            <input type="text" id="location" class="form-control" placeholder="City, Country">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Project Details</label>
+                            <textarea id="message" class="form-control" placeholder="Tell us about your business goals..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Proposal Request</button>
+                    </form>
+                </div>
+
+                <div class="contact-sidebar">
+                    <h3>📬 Contact Information</h3>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>Physical Address</h4>
+                            <p>Mtwapa, 253-80109</p>
+                            <p>Kenya</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h4>WhatsApp / Phone</h4>
+                            <p>+254 719 477 081</p>
+                            <a href="https://wa.me/254719477081" target="_blank">Chat on WhatsApp →</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h4>Email Address</h4>
+                            <p>stephenmwangolo@gmail.com</p>
+                            <a href="mailto:stephenmwangolo@gmail.com">Send Email →</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-text">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday</p>
+                            <p>9:00 AM - 6:00 PM (EAT)</p>
+                        </div>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 1.5rem 0;">
+
+                    <div style="text-align: center;">
+                        <p style="opacity: 0.8; font-size: 0.9rem;">Have questions? Reach out anytime!</p>
+                        <a href="https://wa.me/254719477081" target="_blank" class="btn btn-whatsapp" style="margin-top: 1rem; width: 100%;">
+                            📱 Quick Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="font-size: 1.5rem; margin-bottom: 1rem;">⚡ NEXAWEB</div>
+            <p>&copy; 2026 NEXAWEB. All rights reserved.</p>
+            <p style="margin-top: 1rem; opacity: 0.7;">
+                📍 Mtwapa, 253-80109 | 📞 +254 719 477 081 | ✉️ stephenmwangolo@gmail.com
+            </p>
+            <p style="margin-top: 0.5rem; opacity: 0.5; font-size: 0.8rem;">Payments via PayPal: stephenmwangolo@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        function selectPackage(packageName) {
+            const selectElement = document.getElementById('package');
+            selectElement.value = packageName;
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const selectedPackage = document.getElementById('package').value;
+            const location = document.getElementById('location').value;
+            
+            if(selectedPackage === 'Not Selected') {
+                alert('Please select a package first.');
+                return;
+            }
+
+            let message = `Thank you ${name}! We have received your request.`;
+            if(location) {
+                message += `\nLocation noted: ${location}`;
+            }
+            message += `\n\nFor international payments, please use our PayPal:\nstephenmwangolo@gmail.com`;
+            message += `\n\nOr contact us directly:`;
+            message += `\nWhatsApp: +254 719 477 081`;
+            message += `\nAddress: Mtwapa, 253-80109`;
+            
+            alert(message);
+            document.getElementById('projectForm').reset();
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement){
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
